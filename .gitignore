@@ -1,0 +1,7 @@
+node_modules/
+project/out/
+project/audio/
+project/work/
+project/.browser
+*.log
+.DS_Store
