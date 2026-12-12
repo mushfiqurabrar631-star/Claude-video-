@@ -4,6 +4,7 @@ import {Abs, Appear, Card, Count, Headline, Kicker, prog, RedRule, Source, Recon
 import {Icon} from './icons';
 import {BDMap, WorldMap, Node} from './maps';
 import {Chain, List, SectionCard, Phone, Bubble, Stamp} from './parts';
+import {DayLine, DotGrid, Flash, Ledger, Marker, NoSignal, Pulses, Receipt, Shutter, SignalBars, Slips, StatusFlip, Traveler} from './blueprint';
 
 export type SceneDef = {at: number; bg?: 'v7' | 'v21' | 'v99'; tone?: 'char' | 'slate' | 'black'; C: React.FC; plate?: import('./plate').PlateDef};
 
@@ -13,8 +14,11 @@ const ALL = ['dhaka', 'ctg', 'khulna', 'rajshahi', 'sylhet', 'rangpur', 'barisha
 const H1: React.FC = () => {
   const t = useT();
   const p2 = prog(t, U(1), 0.5);
+  // blueprint #1: number builds in 3 beats, assembles from order slips, 2-frame flash on the hit
+  const b2 = prog(t, W(1, 'কোটি'), 0.35), b3 = prog(t, W(1, 'টাকা'), 0.35);
   return (
     <>
+      <Slips at={U(1) - 0.55} x={960} y={660} />
       <Abs x={960} y={420} center>
         <Appear at={U(0) + 0.05} dur={0.5} y={30} s={0.9}>
           <Headline serif size={210} style={{textAlign: 'center'}}>১৩ দিন</Headline>
@@ -22,9 +26,17 @@ const H1: React.FC = () => {
       </Abs>
       <Abs x={960} y={660} center>
         <div style={{opacity: p2, transform: `scale(${1.15 - 0.15 * p2})`, filter: `blur(${(1 - p2) * 10}px)`}}>
-          <Headline size={150} color={C.red} style={{whiteSpace: 'nowrap'}}>১,৭০০ কোটি টাকা</Headline>
+          <div style={{display: 'flex', gap: 34, alignItems: 'baseline', whiteSpace: 'nowrap'}}>
+            <Headline size={170} color={C.red}>১,৭০০</Headline>
+            <div style={{opacity: b2, transform: `translateY(${(1 - b2) * 20}px)`}}><Headline size={150} color={C.paper}>কোটি</Headline></div>
+            <div style={{opacity: b3, transform: `translateY(${(1 - b3) * 20}px)`}}><Headline size={150} color={C.paper}>টাকা</Headline></div>
+          </div>
         </div>
       </Abs>
+      <Abs x={960} y={800} center>
+        <div style={{opacity: prog(t, W(1, 'টাকা') + 0.3, 0.5), fontFamily: F.sans, fontWeight: 600, fontSize: 30, color: C.paperDim, letterSpacing: '0.02em', whiteSpace: 'nowrap'}}>ডিজিটাল কমার্স খাতের <span style={{fontVariant: 'small-caps', letterSpacing: '0.08em'}}>e-CAB</span> অনুমান</div>
+      </Abs>
+      <Flash at={U(1)} />
     </>
   );
 };
@@ -35,19 +47,34 @@ const H2: React.FC = () => {
   return (
     <>
       <BDMap at={U(2) - 0.3} mesh={{at: U(2), keys: ALL}} dark={dark} nodes={ALL.map((k, i) => ({k, at: U(2) + i * 0.04, label: ['dhaka', 'ctg', 'khulna', 'rajshahi', 'sylhet', 'rangpur'].includes(k), color: C.paper}))} scale={0.9} tx={-330} />
-      <Abs x={1120} y={140} w={760}>
+      <NoSignal at={W(2, 'বন্ধ ছিল')} a={1 - prog(t, U(3) + 0.2, 0.8)} />
+      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+        {/* thin connection line across the map that breaks at the shutdown */}
+        <line x1={250} y1={560} x2={250 + 330 * (1 - prog(t, W(2, 'বন্ধ ছিল') + 0.1, 0.25))} y2={560} stroke={C.paper} strokeWidth={2} opacity={0.7 * (1 - dark * 0.6)} />
+        <line x1={980 - 330 * (1 - prog(t, W(2, 'বন্ধ ছিল') + 0.1, 0.25))} y1={560} x2={980} y2={560} stroke={C.paper} strokeWidth={2} opacity={0.7 * (1 - dark * 0.6)} />
+      </svg>
+      <SignalBars x={1120} y={60} at={W(2, 'বন্ধ ছিল') - 0.4} size={0.9} />
+      <Abs x={1120} y={160} w={760}>
         <Appear at={U(2) + 0.2}>
-          <Kicker color={C.red} size={34}>জুলাই ২০২৪</Kicker>
-          <Headline size={58}>ইন্টারনেট আর ফেসবুক বন্ধ</Headline>
+          <div style={{fontFamily: 'monospace', fontWeight: 700, fontSize: 22, color: C.paperDim, letterSpacing: '0.12em'}}>REC · ARCHIVE</div>
+          <Kicker color={C.red} size={40}>জুলাই ২০২৪</Kicker>
         </Appear>
+        <div style={{opacity: prog(t, W(2, 'ইন্টারনেট') , 0.6)}}><Headline size={58}>ইন্টারনেট ও ফেসবুক বন্ধ</Headline></div>
       </Abs>
       <Abs x={1150} y={420} w={680}>
         <Card at={U(3) + 0.3} w={660} tilt={-1.2}>
-          <div style={{fontSize: 24, fontWeight: 700, color: '#6a1418'}}>ই-ক্যাবের হিসাব (ব্যবসায়ীদের সংগঠন)</div>
-          <div style={{fontSize: 84, fontWeight: 800, color: C.red, lineHeight: 1.2, marginTop: 6}}>প্রায় <Count at={U(3) + 0.6} to={1700} dur={2.2} /> কোটি টাকা</div>
-          <div style={{fontSize: 30, fontWeight: 600, marginTop: 4}}>১৩ দিনে ডিজিটাল কমার্স খাতের ক্ষতি</div>
-          <div style={{fontSize: 22, fontWeight: 500, marginTop: 16, color: '#555'}}>পুরো খাতের আনুমানিক ক্ষতি; শুধু ফেসবুক-ভিত্তিক ব্যবসার নিরীক্ষিত হিসাব নয়</div>
+          {/* blueprint #3: source-card hierarchy; e-CAB small caps, "প্রায়" and "১৩ দিন" separate */}
+          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
+            <div style={{fontSize: 26, fontWeight: 800, color: '#6a1418', fontVariant: 'small-caps', letterSpacing: '0.1em'}}>e-CAB · ই-ক্যাব</div>
+            <div style={{fontSize: 20, fontWeight: 600, color: '#666'}}>ই-কমার্স ব্যবসায়ীদের সংগঠন</div>
+          </div>
+          <div style={{fontSize: 34, fontWeight: 700, color: '#444', marginTop: 10}}>প্রায়</div>
+          <div style={{fontSize: 74, fontWeight: 800, color: C.red, lineHeight: 1.1, whiteSpace: 'nowrap'}}><Marker at={W(3, 'প্রায় ১')} dur={0.6}><Count at={U(3) + 0.6} to={1700} dur={2.2} /> কোটি টাকা</Marker></div>
+          <div style={{fontSize: 30, fontWeight: 600, marginTop: 6}}>ডিজিটাল কমার্স খাত</div>
+          <div style={{height: 110}} />
+          <div style={{fontSize: 22, fontWeight: 500, marginTop: 4, color: '#555'}}>পুরো খাতের আনুমানিক ক্ষতি; শুধু ফেসবুক-ভিত্তিক ব্যবসার নিরীক্ষিত হিসাব নয়</div>
         </Card>
+        <DayLine x={40} y={292} w={560} at={W(3, 'এই ১৩ দিনে') - 0.2} dur={2.0} />
       </Abs>
       <Source at={U(3) + 0.6}>সূত্র: ই-ক্যাব, দ্য বিজনেস স্ট্যান্ডার্ডে প্রকাশিত (জুলাই ২০২৪)</Source>
     </>
@@ -73,6 +100,17 @@ const H3: React.FC = () => {
         {icon: 'phone', label: 'একটা মোবাইল ফোন', at: W(5, 'একটা মোবাইল ফোন')},
         {icon: 'truck', label: 'কুরিয়ারের নম্বর', at: W(5, 'কয়েকজন কুরিয়ারের')},
       ]} />
+      {/* blueprint #4: "শোরুম নেই" first, then page / phone / courier in three staggered beats */}
+      <Abs x={960} y={845} center>
+        <div style={{display: 'flex', gap: 22, alignItems: 'baseline', whiteSpace: 'nowrap', fontFamily: F.display, fontWeight: 800, fontSize: 52, color: C.paper, textShadow: '0 2px 20px rgba(0,0,0,0.8)'}}>
+          <span style={{opacity: prog(t, W(4, 'শোরুম নেই'), 0.4), color: C.red}}>শোরুম নেই।</span>
+          <span style={{opacity: prog(t, U(5), 0.4)}}>আছে</span>
+          {[['পেজ,', W(5, 'ফেসবুক পেজ')], ['ফোন,', W(5, 'মোবাইল ফোন')], ['কুরিয়ার।', W(5, 'কুরিয়ারের')]].map(([w, a], i) => {
+            const q = prog(t, a as number, 0.35);
+            return <span key={i} style={{opacity: q, transform: `translateY(${(1 - q) * 16}px)`, display: 'inline-block'}}>{w}</span>;
+          })}
+        </div>
+      </Abs>
     </>
   );
 };
@@ -95,18 +133,21 @@ const H4: React.FC = () => {
 const H5: React.FC = () => {
   const t = useT();
   const pull = prog(t, U(12), 1.6, E.inOut);
+  // blueprint #5: one word per stage, the verb lands on the action; a parcel travels the whole chain
+  const journey = [
+    {icon: 'factory', label: 'তৈরি', sub: 'ছোট কারখানা', at: W(7, 'ছোট কারখানায়')},
+    {icon: 'camera', label: 'ছবি', sub: 'ছবি ও ভিডিও', at: U(8)},
+    {icon: 'megaphone', label: 'বিজ্ঞাপন', sub: 'সামাজিক মাধ্যম', at: U(9)},
+    {icon: 'search', label: 'খোঁজ', sub: 'সার্চ ইঞ্জিনে', at: W(10, 'গুগলে')},
+    {icon: 'tag', label: 'অর্ডার', at: W(10, 'অর্ডার দিলেন')},
+    {icon: 'wallet', label: 'পেমেন্ট', sub: 'মোবাইল ব্যাংকিং', at: W(10, 'মোবাইল ব্যাংকিংয়ে')},
+    {icon: 'truck', label: 'ডেলিভারি', sub: 'দেশের অন্য প্রান্তে', at: U(11) + 0.6, hi: true},
+  ];
   return (
     <>
       <div style={{position: 'absolute', inset: 0, transform: `scale(${1 - pull * 0.28}) translateY(${-pull * 120}px)`, transformOrigin: '50% 45%'}}>
-        <Chain y={430} x0={150} x1={1770} labelSize={28} items={[
-          {icon: 'factory', label: 'ছোট কারখানা', at: W(7, 'ছোট কারখানায়')},
-          {icon: 'camera', label: 'ছবি ও ভিডিও', at: U(8)},
-          {icon: 'megaphone', label: 'বিজ্ঞাপন', sub: 'ফেসবুক · ইনস্টাগ্রাম', at: U(9)},
-          {icon: 'search', label: 'গুগলে খোঁজ', at: W(10, 'গুগলে')},
-          {icon: 'tag', label: 'অর্ডার', at: W(10, 'অর্ডার দিলেন')},
-          {icon: 'wallet', label: 'মোবাইল ব্যাংকিং', at: W(10, 'মোবাইল ব্যাংকিংয়ে')},
-          {icon: 'truck', label: 'দেশের অন্য প্রান্তে', at: U(11) + 0.6, hi: true},
-        ]} />
+        <Chain y={430} x0={150} x1={1770} labelSize={34} items={journey} />
+        <Traveler pts={journey.map((_, i) => [150 + (1620 * i) / 6, 330] as [number, number])} ts={journey.map((j) => j.at)} size={42} />
       </div>
       <WorldMap at={U(12)} scale={0.55} ty={240} arcs={[{a: 'dhaka', b: 'europe', at: U(12) + 0.3}, {a: 'dhaka', b: 'namerica', at: U(12) + 0.5, bend: -0.3}]} nodes={[{k: 'dhaka', at: U(12), label: false, color: C.red}, {k: 'europe', at: U(12) + 1.2, label: false}, {k: 'namerica', at: U(12) + 1.4, label: false}]} />
       <Abs x={960} y={850} center>
@@ -136,6 +177,8 @@ const H6: React.FC = () => {
         {pts.map((a, i) => <circle key={i} cx={a.x} cy={a.y} r={4 * web} fill={i % 7 === 0 ? C.red : C.paper} opacity={0.8} />)}
         {words.map((w, i) => <line key={'l' + i} x1={960} y1={530} x2={960 + (w.x - 960) * prog(t, ats[i], 0.6)} y2={530 + (w.y - 530) * prog(t, ats[i], 0.6)} stroke={C.red} strokeWidth={2.5} />)}
       </svg>
+      {/* blueprint #6: light travels along each route once its node is named */}
+      <Pulses segs={words.map((w, i) => ({x1: 960, y1: 530, x2: w.x, y2: w.y, at: ats[i]}))} />
       {words.map((w, i) => (
         <Abs key={i} x={w.x} y={w.y} center>
           <Appear at={ats[i]}>
@@ -205,8 +248,21 @@ const S1b: React.FC = () => {
   );
 };
 
-const S1c: React.FC = () => (
+const S1c: React.FC = () => {
+  const t = useT();
+  // blueprint #7: a shop shutter rolls up and the storefront behind it is a phone
+  const up = prog(t, W(25, 'বদলে দিয়েছে') - 0.3, 0.9, E.inOut);
+  const gone = prog(t, U(26) - 0.2, 0.5);
+  return (
   <>
+    <div style={{position: 'absolute', left: 760, top: 250, width: 400, height: 520, opacity: 1 - gone, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 90, top: 30, width: 220, height: 460, borderRadius: 30, border: '8px solid #2a2c30', background: '#121417', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18}}>
+        <Icon name="shop" at={W(25, 'বদলে দিয়েছে')} size={90} color={C.red} />
+        <div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 30, color: C.paper}}>ডিজিটাল দোকান</div>
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 520 * (1 - up), background: 'repeating-linear-gradient(180deg,#6b6e73 0 18px,#4a4d52 18px 22px)', boxShadow: '0 10px 30px rgba(0,0,0,0.6)'}} />
+    </div>
+    <Abs x={960} y={850} center><div style={{opacity: (1 - gone) * prog(t, U(25), 0.4), fontFamily: F.sans, fontWeight: 700, fontSize: 40, color: C.paper, whiteSpace: 'nowrap'}}>দোকান <span style={{color: C.red}}>→</span> ডিজিটাল দোকান</div></Abs>
     <Abs x={960} y={130} center>
       <Appear at={U(25)}><Headline serif size={70}>ইন্টারনেট এই হিসাব <span style={{color: C.red}}>বদলে দিয়েছে</span></Headline></Appear>
     </Abs>
@@ -218,7 +274,8 @@ const S1c: React.FC = () => (
     ]} />
     <Abs x={960} y={820} center><Appear at={U(26)}><Kicker size={26}>প্ল্যাটফর্মের নাম শুধু উদাহরণ; লোগো বা আসল স্ক্রিন ব্যবহার করা হয়নি</Kicker></Appear></Abs>
   </>
-);
+  );
+};
 
 const S1d: React.FC = () => {
   const t = useT();
@@ -228,9 +285,12 @@ const S1d: React.FC = () => {
     {x: 1200, y: 620, ic: 'doc', l: 'ওয়েবসাইটে দাম মেলালেন', at: W(29, 'ওয়েবসাইটে')},
     {x: 1620, y: 380, ic: 'tag', l: 'অর্ডার দিলেন', at: W(29, 'অর্ডার দিলেন'), hi: true},
   ];
+  // blueprint #8: দেখা → খোঁজা → দাম মেলানো → অর্ডার, then the four steps collapse into one order card
+  const col = prog(t, U(30) - 0.1, 0.9, E.inOut);
+  const tags = ['দেখা', 'খোঁজা', 'দাম মেলানো', 'অর্ডার'];
   return (
     <>
-      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: 1 - col}}>
         {steps.slice(1).map((s, i) => {
           const a = steps[i];
           const p = prog(t, s.at - 0.5, 0.6, E.inOut);
@@ -238,13 +298,16 @@ const S1d: React.FC = () => {
         })}
       </svg>
       {steps.map((s, i) => (
-        <Abs key={i} x={s.x} y={s.y} center>
+        <Abs key={i} x={s.x + (960 - s.x) * col} y={s.y + (520 - s.y) * col} center>
+          <div style={{opacity: s.hi ? 1 : 1 - col, transform: `scale(${s.hi ? 1 + col * 0.25 : 1 - col * 0.4})`}}>
           <Appear at={s.at}>
             <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, background: 'rgba(12,13,15,0.8)', padding: 24, border: `1px solid ${s.hi ? C.red : C.lineDim}`}}>
+              <div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 22, color: C.red, letterSpacing: '0.04em'}}>{bn(i + 1)} · {tags[i]}</div>
               <Icon name={s.ic} at={s.at} size={80} color={s.hi ? C.red : C.paper} />
-              <Kicker size={30} color={C.paper}>{s.l}</Kicker>
+              <Kicker size={30} color={C.paper}>{s.hi && col > 0.5 ? 'একটা অর্ডার · চার ধাপ' : s.l}</Kicker>
             </div>
           </Appear>
+          </div>
         </Abs>
       ))}
       <Abs x={960} y={850} center>
@@ -289,6 +352,9 @@ const S1f: React.FC = () => {
           <Kicker size={26} style={{marginTop: 8}}>হ্যাচ করা অংশ শুধু ধারণা দেখাতে; সঠিক অনুপাত নয়</Kicker>
         </Appear>
       </Abs>
+      {/* blueprint #9: 43 small country markers show the survey's scope */}
+      <DotGrid x={160} y={420} n={43} cols={15} at={W(32, '৪৩টি') - 0.2} gap={30} color={C.paperDim} />
+      <Abs x={630} y={410}><div style={{opacity: prog(t, W(32, '৪৩টি'), 0.5), fontFamily: F.sans, fontWeight: 700, fontSize: 26, color: C.paper}}>৪৩টি দেশের তথ্য</div></Abs>
       <Source at={U(32) + 0.5}>সূত্র: UNCTAD, Digital Economy Report 2024; Business e-commerce sales and the role of online platforms</Source>
     </>
   );
@@ -298,10 +364,15 @@ const S1g: React.FC = () => (
   <>
     <WorldMap at={U(35) - 0.5} nodes={[{k: 'dhaka', at: U(35), label: false}, {k: 'china', at: U(35), label: false}, {k: 'europe', at: U(35), label: false}, {k: 'namerica', at: U(35), label: false}, {k: 'mideast', at: U(35), label: false}, {k: 'sao', at: U(35), label: false}, {k: 'tokyo', at: U(35), label: false}, {k: 'sydney', at: U(35), label: false}]}
       arcs={[{a: 'china', b: 'europe', at: U(35)}, {a: 'namerica', b: 'europe', at: U(35) + 0.3, bend: 0.2}, {a: 'tokyo', b: 'namerica', at: U(35) + 0.5, bend: 0.15}, {a: 'china', b: 'sydney', at: U(35) + 0.7}, {a: 'dhaka', b: 'mideast', at: U(35) + 0.9}, {a: 'namerica', b: 'sao', at: U(35) + 1.1}]} scale={0.92} ty={-40} />
-    <Abs x={140} y={720} w={1200}>
+    <Abs x={140} y={700} w={1260}>
       <Appear at={U(36)}>
-        <Kicker color={C.red} size={30}>আঙ্কটাডের অনুমান · ২০২১</Kicker>
-        <Headline size={60}>অনলাইন অর্ডারে সীমান্ত পেরোনো রপ্তানি: প্রায় <span style={{color: C.red}}>২.৫ ট্রিলিয়ন ডলার</span></Headline>
+        {/* blueprint #10: the figure is a map legend with a dotted outline, not a floating claim */}
+        <div style={{border: `2px dashed ${C.line}`, padding: '18px 28px', background: 'rgba(12,13,15,0.72)'}}>
+          <div style={{fontFamily: F.sans, fontWeight: 700, fontSize: 22, color: C.paperDim, letterSpacing: '0.08em'}}>মানচিত্রের সূচক · LEGEND</div>
+          <Kicker color={C.red} size={30}>২০২১ · আঙ্কটাডের অনুমান</Kicker>
+          <Headline size={54}>অনলাইন অর্ডারে সীমান্ত পেরোনো রপ্তানি: প্রায় <span style={{color: C.red}}>২.৫ ট্রিলিয়ন ডলার</span></Headline>
+          <div style={{fontFamily: F.sans, fontWeight: 500, fontSize: 22, color: C.paperDim, marginTop: 6}}>রেখাগুলো প্রতীকী; কোনো রুটের মাপা বাণিজ্য নয়</div>
+        </div>
       </Appear>
     </Abs>
     <Stamp at={U(37)} text="পরীক্ষামূলক হিসাব" x={1560} y={760} />
@@ -366,6 +437,14 @@ const S2c: React.FC = () => (
       {icon: 'hand', label: 'হাতে হাতে টাকা', sub: 'ডেলিভারির সময়', at: W(46, 'হাতে হাতে'), hi: true},
     ]} />
     <Recon at={U(44)} text="প্রতীকী পুনর্নির্মাণ · কোনো আসল কথোপকথন নয়" />
+    {/* blueprint #11: পেজ | লাইভ | ইনবক্স | কুরিয়ার | COD */}
+    <Abs x={1240} y={760} center>
+      <Appear at={W(46, 'হাতে হাতে') + 0.3}>
+        <div style={{display: 'flex', gap: 0, fontFamily: F.sans, fontWeight: 700, fontSize: 30, color: C.paper, whiteSpace: 'nowrap', background: 'rgba(12,13,15,0.75)', border: `1px solid ${C.lineDim}`}}>
+          {['পেজ', 'লাইভ', 'ইনবক্স', 'কুরিয়ার', 'COD'].map((w, i) => <div key={i} style={{padding: '10px 24px', borderLeft: i ? `1px solid ${C.lineDim}` : undefined, color: i === 4 ? C.red : C.paper}}>{w}</div>)}
+        </div>
+      </Appear>
+    </Abs>
   </>
 );
 
@@ -377,8 +456,17 @@ const S2d: React.FC = () => {
         <Appear at={U(47)}>
           <Kicker size={32} color={C.red}>এখনো প্রধান পদ্ধতি</Kicker>
           <Headline serif size={110}>ক্যাশ অন ডেলিভারি</Headline>
+          <div style={{fontFamily: F.sans, fontWeight: 600, fontSize: 30, color: C.paperDim, letterSpacing: '0.06em'}}>Cash on Delivery · পণ্য হাতে পেয়ে টাকা</div>
         </Appear>
       </Abs>
+      {/* blueprint #12: COD lands as a parcel stamp; payment status flips from pending to paid; no percentage */}
+      <Abs x={1560} y={300} center>
+        <div style={{width: 300, height: 220, background: 'linear-gradient(160deg,#b08a5a,#8a6a43)', boxShadow: '0 30px 60px rgba(0,0,0,0.55)', opacity: prog(t, U(47), 0.6), transform: `rotate(3deg) translateY(${(1 - prog(t, U(47), 0.6)) * 40}px)`}}>
+          <div style={{position: 'absolute', left: 130, top: 0, width: 40, height: 220, background: 'rgba(230,220,190,0.35)'}} />
+        </div>
+      </Abs>
+      <Stamp at={W(47, 'প্রধান পদ্ধতি')} text="COD" x={1560} y={300} rot={-10} size={64} />
+      <StatusFlip x={1380} y={470} at={U(47) + 0.6} flip={W(48, 'হাতে না পেয়ে') + 0.4} a="পেমেন্ট: বাকি" b="পণ্য হাতে · টাকা পরিশোধ" />
       <Abs x={140} y={520}>
         <Appear at={W(48, 'কার্ড')}>
           <div style={{display: 'flex', gap: 60}}>
@@ -414,8 +502,9 @@ const S2e: React.FC = () => (
     <Abs x={140} y={110}><Appear at={U(49)}><Headline size={60}>কত মানুষ এর সঙ্গে জড়িত?</Headline></Appear></Abs>
     <Dots n={350} at={W(50, 'সাড়ে ৩ লাখ')} cols={25} x={160} y={330} color={C.red} />
     <Dots n={200} at={W(51, '২ লাখ')} cols={25} x={1000} y={330} color={C.paper} hollow />
-    <Abs x={160} y={660} w={600}><Appear at={W(50, 'সাড়ে ৩ লাখ')}><Headline size={60} color={C.red}>প্রায় সাড়ে ৩ লাখ</Headline><Kicker size={30} color={C.paper}>সরাসরি ই-কমার্স ব্যবসায় যুক্ত</Kicker></Appear></Abs>
-    <Abs x={1000} y={660} w={700}><Appear at={W(51, '২ লাখ')}><Headline size={60}>আরও প্রায় ২ লাখ</Headline><Kicker size={30} color={C.paper}>খণ্ডকালীন · অনেকে ঘরে বসে ব্যবসা চালান</Kicker></Appear></Abs>
+    {/* blueprint #13: two separate counters, each with its own e-CAB tag */}
+    <Abs x={160} y={640} w={760}><Appear at={W(50, 'সাড়ে ৩ লাখ')}><Headline size={64} color={C.red}>~<Count at={W(50, 'সাড়ে ৩ লাখ')} to={3.5} dec={1} dur={1.4} /> লাখ <span style={{color: C.paper, fontSize: 44}}>সরাসরি</span></Headline><Kicker size={30} color={C.paper}>সরাসরি ই-কমার্স ব্যবসায় যুক্ত</Kicker><div style={{display: 'inline-block', marginTop: 8, fontFamily: F.sans, fontWeight: 700, fontSize: 20, color: C.paperDim, border: `1px solid ${C.lineDim}`, padding: '3px 10px'}}>সূত্র: ই-ক্যাব</div></Appear></Abs>
+    <Abs x={1000} y={640} w={760}><Appear at={W(51, '২ লাখ')}><Headline size={64}>~<Count at={W(51, '২ লাখ')} to={2} dur={1.0} group={false} /> লাখ <span style={{color: C.paperDim, fontSize: 44}}>খণ্ডকালীন</span></Headline><Kicker size={30} color={C.paper}>অনেকে ঘরে বসে ব্যবসা চালান</Kicker><div style={{display: 'inline-block', marginTop: 8, fontFamily: F.sans, fontWeight: 700, fontSize: 20, color: C.paperDim, border: `1px solid ${C.lineDim}`, padding: '3px 10px'}}>সূত্র: ই-ক্যাব · জাতীয় শুমারি নয়</div></Appear></Abs>
     <Abs x={1420} y={130}><Appear at={U(50)}><Kicker size={24}>প্রতিটি বিন্দু = ১,০০০ জন</Kicker></Appear></Abs>
     <Source at={U(50)}>সূত্র: ই-ক্যাবের হিসাব, ফিন্যান্সিয়াল এক্সপ্রেসে প্রকাশিত (আনুমানিক)</Source>
   </>
@@ -426,6 +515,8 @@ const S2f: React.FC = () => {
   const curtain = prog(t, W(54, 'পর্দার আড়ালের'), 1.2, E.inOut);
   return (
     <>
+      {/* blueprint #14: labels become rows of an invisible register; the rows stay blank, nothing is counted */}
+      <Ledger x={1000} y={120} w={820} rows={14} at={U(52) + 0.2} a={0.55} />
       <Abs x={140} y={130}><Appear at={U(52)}><Headline size={54}>বেশিরভাগ ব্যবসা <span style={{color: C.red}}>কোথাও নিবন্ধিত নয়</span></Headline></Appear></Abs>
       <div style={{position: 'absolute', left: 140, top: 300, display: 'flex', gap: 60}}>
         {[['কত পেজ', W(53, 'কত পেজ')], ['কত অর্ডার', W(53, 'কত অর্ডার')], ['কত টাকা', W(53, 'কত টাকা')]].map(([l, a], i) => (
@@ -457,6 +548,7 @@ const S3b: React.FC = () => (
     </Abs>
     <Abs x={140} y={150} w={1100}>
       <Appear at={U(57)}><Kicker size={32} color={C.red}>অর্থনীতির চোখে</Kicker><Headline size={60}>অনেক লম্বা প্রক্রিয়ার শেষ ধাপ</Headline></Appear>
+      <Appear at={U(57) + 1.2} style={{marginTop: 30}}><Headline size={46} color={C.paperDim}>একটি অর্ডার = <span style={{color: C.red}}>বহু ধাপ</span></Headline></Appear>
     </Abs>
   </>
 );
@@ -486,6 +578,17 @@ const S3c: React.FC = () => {
         </Abs>
       ))}
       <Recon at={U(58)} text="প্রতীকী উদাহরণ" />
+      {/* blueprint #15: an order ticket anchors the sourcing sequence; red pencil circles the item */}
+      <Abs x={1240} y={720}>
+        <div style={{width: 420, background: '#ece6da', color: '#1a1a1a', padding: '18px 24px', fontFamily: F.sans, boxShadow: '0 24px 50px rgba(0,0,0,0.55)', transform: `rotate(2deg) translateY(${(1 - prog(t, U(59), 0.7)) * 40}px)`, opacity: prog(t, U(59), 0.7), position: 'relative'}}>
+          <div style={{fontWeight: 800, fontSize: 24, borderBottom: '2px dashed #666', paddingBottom: 8}}>অর্ডার স্লিপ · উদাহরণ</div>
+          <div style={{fontWeight: 600, fontSize: 26, marginTop: 10}}>পণ্য: পোশাক</div>
+          <div style={{fontWeight: 600, fontSize: 26}}>কাপড়ের উৎস: ?</div>
+          <svg width={420} height={140} style={{position: 'absolute', left: 0, top: 30, overflow: 'visible'}}>
+            <ellipse cx={130} cy={58} rx={110} ry={26} pathLength={1} fill="none" stroke={C.red} strokeWidth={3} strokeDasharray={1} strokeDashoffset={1 - prog(t, U(59) + 0.8, 0.7, E.inOut)} transform="rotate(-3 130 58)" />
+          </svg>
+        </div>
+      </Abs>
     </>
   );
 };
@@ -501,6 +604,8 @@ const S3d: React.FC = () => (
       {icon: 'tag', label: 'দাম ঠিক করা', at: W(60, 'দাম ঠিক')},
       {icon: 'megaphone', label: 'বিজ্ঞাপন', at: W(60, 'বিজ্ঞাপন'), hi: true},
     ]} />
+    {/* blueprint #16: camera-shutter frame freeze on the photo beat */}
+    <Shutter at={W(60, 'ছবি তোলা')} x={180} y={600} w={760} h={360} />
   </>
 );
 
@@ -514,6 +619,8 @@ const S3e: React.FC = () => (
       {icon: 'truck', label: 'কুরিয়ার বুক', at: W(62, 'কুরিয়ার বুক')},
       {icon: 'hand', label: 'ক্রেতার হাতে', at: W(62, 'ক্রেতার হাতে'), hi: true},
     ]} />
+    {/* blueprint #17: one parcel travels through the connected stations */}
+    <Traveler pts={[0, 1, 2, 3, 4].map((i) => [200 + 380 * i, 318] as [number, number])} ts={['প্যাকেট', 'গুদাম', 'পেমেন্ট', 'কুরিয়ার বুক', 'ক্রেতার হাতে'].map((k) => W(62, k))} size={44} />
   </>
 );
 
@@ -547,6 +654,7 @@ const S3f: React.FC = () => {
       })}
       <Abs x={cx} y={cy} center><Appear at={U(63)}><div style={{background: C.red, padding: '16px 30px', fontFamily: F.sans, fontWeight: 800, fontSize: 40, color: C.paper}}>একটা অর্ডার</div></Appear></Abs>
       <Abs x={960} y={880} center><Appear at={U(65)}><Headline size={44}>ছোট পেজের আয় ভাগ হয়ে যায় <span style={{color: C.red}}>অনেকগুলো খাতে</span></Headline></Appear></Abs>
+      <Abs x={140} y={70}><Appear at={U(63)}><Kicker size={30} color={C.red}>একটি অর্ডারের পেছনে বহু পেশা</Kicker></Appear></Abs>
     </>
   );
 };
@@ -566,30 +674,27 @@ const S3g: React.FC = () => {
 
 const S3h: React.FC = () => {
   const t = useT();
+  // blueprint #19: "বিক্রি ≠ লাভ" is the thesis; a receipt subtracts each cost from the sale.
+  // No margin, cost split or profit figure is invented: the cost lines carry no amounts and the remainder stays "?".
   const costs = ['পণ্যের দাম', 'বিজ্ঞাপন', 'কর্মীর বেতন', 'প্যাকেট', 'ডেলিভারি', 'ফেরত আসা পণ্য', 'কর'];
   const keys = ['পণ্যের দাম', 'বিজ্ঞাপন', 'কর্মীর বেতন', 'প্যাকেট', 'ডেলিভারি', 'ফেরত আসা পণ্য', 'আর কর'];
-  const share = [0.42, 0.12, 0.09, 0.04, 0.07, 0.06, 0.05];
-  const x0 = 260, x1 = 1660, y = 430, h = 120;
-  let acc = 0;
+  const x0 = 140, x1 = 900, y = 470, h = 90;
+  const n = costs.length;
+  const shrink = keys.reduce((acc, k) => acc + prog(t, W(69, k), 0.5, E.inOut), 0) / (n + 1);
   return (
     <>
       <Abs x={140} y={110}><Appear at={U(68)}><Headline size={54}>বাজারে ঢোকা সহজ, <span style={{color: C.red}}>টিকে থাকা কঠিন</span></Headline></Appear></Abs>
-      <Abs x={x0} y={y - 60}><Appear at={W(69, 'বিক্রির টাকা')}><Kicker size={30} color={C.paper}>বিক্রির টাকা</Kicker></Appear></Abs>
+      <Abs x={140} y={250}><Appear at={W(69, 'বিক্রির টাকা')}><Headline serif size={96}>বিক্রি <span style={{color: C.red}}>≠</span> লাভ</Headline></Appear></Abs>
+      <Abs x={x0} y={y - 46}><Appear at={W(69, 'বিক্রির টাকা')}><Kicker size={28} color={C.paper}>বিক্রির টাকা</Kicker></Appear></Abs>
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-        <rect x={x0} y={y} width={(x1 - x0) * prog(t, W(69, 'বিক্রির টাকা'), 0.8)} height={h} fill={C.paperDim} />
-        {share.map((s, i) => {
-          const at = W(69, keys[i]);
-          const p = prog(t, at, 0.5, E.inOut);
-          const xa = x0 + (x1 - x0) * acc;
-          acc += s;
-          return <g key={i}><rect x={xa} y={y + 140 * p} width={(x1 - x0) * s} height={h} fill={i % 2 ? '#5b1419' : C.redDeep} opacity={p} stroke={C.ink} strokeWidth={2} /></g>;
-        })}
-        <rect x={x0 + (x1 - x0) * acc} y={y} width={(x1 - x0) * (1 - acc)} height={h} fill="none" stroke={C.red} strokeWidth={prog(t, W(69, 'আসল লাভ'), 0.4) * 5} />
+        <rect x={x0} y={y} width={(x1 - x0) * prog(t, W(69, 'বিক্রির টাকা'), 0.8)} height={h} fill="rgba(236,230,218,0.12)" stroke={C.line} strokeWidth={2} />
+        <rect x={x0} y={y} width={(x1 - x0) * prog(t, W(69, 'বিক্রির টাকা'), 0.8) * (1 - shrink)} height={h} fill={C.paperDim} />
+        <rect x={x0} y={y} width={(x1 - x0) * (1 - shrink)} height={h} fill="none" stroke={C.red} strokeWidth={prog(t, W(69, 'আসল লাভ'), 0.4) * 5} />
       </svg>
-      {(() => { let a2 = 0; return costs.map((c, i) => { const xa = x0 + (x1 - x0) * (a2 + share[i] / 2); a2 += share[i]; return <Abs key={i} x={xa} y={y + 300 + (i % 2) * 46} center><Appear at={W(69, keys[i])}><Kicker size={26} color={C.paper} style={{whiteSpace: 'nowrap'}}>− {c}</Kicker></Appear></Abs>; }); })()}
-      <Abs x={x0 + (x1 - x0) * (acc + (1 - acc) / 2)} y={y - 40} center><Appear at={W(69, 'আসল লাভ')}><Headline size={40} color={C.red} style={{whiteSpace: 'nowrap'}}>আসল লাভ</Headline></Appear></Abs>
-      <Abs x={140} y={780}><Appear at={U(70)}><Headline size={50}>হাজার অর্ডার ≠ লাভ</Headline></Appear></Abs>
-      <Abs x={1050} y={800}><Appear at={W(69, 'বিক্রির টাকা')}><Kicker size={24}>অনুপাতগুলো প্রতীকী; কোনো প্রকৃত ব্যবসার হিসাব নয়</Kicker></Appear></Abs>
+      <Abs x={x0} y={y + h + 18}><Appear at={W(69, 'আসল লাভ')}><Kicker size={26} color={C.red}>যা থাকে = আসল লাভ (কোনো সংখ্যা দেখানো হয়নি)</Kicker></Appear></Abs>
+      <Receipt x={1150} y={180} at={W(69, 'বিক্রির টাকা')} head="বিক্রির টাকা" lines={costs.map((c, i) => ({l: c, at: W(69, keys[i])}))} total={{l: 'আসল লাভ', at: W(69, 'আসল লাভ')}} />
+      <Abs x={140} y={760}><Appear at={U(70)}><Headline size={50}>হাজার অর্ডার ≠ লাভ</Headline></Appear></Abs>
+      <Abs x={140} y={850}><Appear at={W(69, 'বিক্রির টাকা')}><Kicker size={24}>প্রতিটি খরচ সমান ধাপে দেখানো; প্রকৃত অনুপাত বা মার্জিন নয়</Kicker></Appear></Abs>
     </>
   );
 };

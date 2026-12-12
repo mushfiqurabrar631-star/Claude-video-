@@ -1,8 +1,17 @@
 # THE HIDDEN ECONOMY: অদৃশ্য অর্থনীতি
 
-বাংলাদেশের অনলাইন বাণিজ্য নিয়ে ১২ মিনিট ৩০ সেকেন্ডের বাংলা ডকুমেন্টারি। এই রিপোজিটরিতে ভিডিওটা বানানোর সোর্স কোড, অডিও, সাবটাইটেল, শট লিস্ট, QC রিপোর্ট আর একটা প্রিভিউ ভিডিও আছে।
+বাংলাদেশের অনলাইন বাণিজ্য নিয়ে ১২ মিনিট ৩২ সেকেন্ডের বাংলা ডকুমেন্টারি। এই রিপোজিটরিতে ভিডিওটা বানানোর সোর্স কোড, অডিও, সাবটাইটেল, শট লিস্ট, QC রিপোর্ট আর একটা প্রিভিউ ভিডিও আছে।
 
-A 12:30 Bengali documentary on Bangladesh's online economy, built in code with Remotion. This repository holds the source, audio, subtitles, shot list, QC report and a preview cut.
+A 12:32 Bengali documentary on Bangladesh's online economy, built in code with Remotion. This repository holds the source, audio, subtitles, shot list, QC report and a preview cut.
+
+## v4: শট-বাই-শট এডিটিং ব্লুপ্রিন্ট অনুযায়ী আপডেট
+
+`deliverables/THE_HIDDEN_ECONOMY_SHOT_BY_SHOT_PREMIUM_EDITING_BLUEPRINT.xlsx`-এর ৪১টা শট ভয়েসের একই লাইনের দৃশ্যের সঙ্গে মিলিয়ে প্রয়োগ করা হয়েছে। কোন শটে কী বদলেছে আর কী বাকি, তা আছে `deliverables/BLUEPRINT_COVERAGE.md`-এ; `shot_list.csv`-এ দুটো নতুন কলাম (`blueprint shot`, `blueprint v4 change`) যোগ হয়েছে।
+
+- নতুন মোশন: হুকে সংখ্যা তিন ধাপে গড়ে ওঠা ও ২-ফ্রেম ফ্ল্যাশ, সিগন্যাল বার নিভে যাওয়া, ১৩ দিনের টাইমলাইন, চলন্ত পার্সেল, শাটার থেকে ফোন-দোকান, চার ধাপ এক অর্ডার কার্ডে মিশে যাওয়া, ফাঁকা খাতা, COD স্ট্যাম্প ও পেমেন্ট স্ট্যাটাস, রসিদে খরচ বাদ (কোনো বানানো অনুপাত নেই), রিটার্ন লুপ, বিচ্ছিন্ন প্ল্যাটফর্ম, শেষে শব্দে শব্দে প্রশ্ন (`project/src/blueprint.tsx`)।
+- নতুন সাউন্ড ডিজাইন: ২১৩টা সিঙ্ক করা Foley/UI শব্দ (`project/scripts/sfx_blueprint.py`); মিউজিকে ব্লুপ্রিন্টের বিরতি ও ব্ল্যাকআউটে চাপা শব্দ; নতুন মিক্স স্ক্রিপ্ট `project/scripts/mix.sh` (−14 LUFS)।
+- ভয়েসওভারের একটা শব্দও বদলায়নি। শেষে ২ সেকেন্ডের স্বাভাবিক টেইল যোগ হয়েছে, তাই ছবিটা এখন ৭৫২ সেকেন্ড।
+- আসল ফুটেজ, রিপোর্টের স্ক্রিনশট আর লোগো এখনো বাকি (এই পরিবেশ থেকে স্টক ফুটেজ ও সরকারি সাইটে যাওয়া যায় না)।
 
 ## কী কোথায় আছে
 
@@ -12,7 +21,7 @@ A 12:30 Bengali documentary on Bangladesh's online economy, built in code with R
 | `audio/` | রিয়াদের ভয়েসওভার (`voiceover_riyad.mp3`), ফাইনাল মিক্স (`final_mix_48k.flac`, −14 LUFS, 48 kHz স্টেরিও) |
 | `project/` | পুরো Remotion প্রজেক্ট: দৃশ্য, টাইপোগ্রাফি, 3D, কালার মুড, ছবি ও ভিডিও প্লেট |
 
-ফুল কোয়ালিটির মাস্টার ফাইল (৫৫৪ MB ও ৭১৫ MB) GitHub-এর ১০০ MB ফাইল সীমার চেয়ে বড়, তাই এখানে রাখা যায়নি। সেগুলো `project/` থেকে আবার রেন্ডার করা যায় (নিচে দেখুন)।
+ফুল কোয়ালিটির মাস্টার ফাইল (৫৬২ MB ও ৭১৯ MB) GitHub-এর ১০০ MB ফাইল সীমার চেয়ে বড়, তাই এখানে রাখা যায়নি। সেগুলো `project/` থেকে আবার রেন্ডার করা যায় (নিচে দেখুন)।
 
 ## প্রজেক্টের গঠন (`project/`)
 
@@ -37,13 +46,13 @@ npm install
 ```
 
 ```bash
-node scripts/render.mjs 0 18749 out/master_video_silent.mp4 4
+node scripts/render.mjs 0 18799 out/master_video_silent.mp4 4
 ```
 
-`scripts/assemble.sh` চালানোর আগে `audio/mix_final.wav` লাগবে: `../audio/final_mix_48k.flac` থেকে WAV বানিয়ে `project/audio/mix_final.wav`-এ রাখুন। সাবটাইটেল ফাইল `out/TheHiddenEconomy_bn.ass`-এ রাখতে হবে (`deliverables/` থেকে কপি করুন)।
+`scripts/assemble.sh` চালানোর আগে `audio/mix_final.wav` লাগবে। `scripts/mix.sh` সেটা মিউজিক, SFX আর ভয়েস থেকে নতুন করে বানায় (অথবা `../audio/final_mix_48k.flac` থেকে WAV বানিয়ে নিন)। সাবটাইটেল ফাইল `out/`-এ রাখতে হবে (`deliverables/` থেকে কপি করুন)।
 
 ```bash
-mkdir -p audio out && ffmpeg -i ../audio/final_mix_48k.flac audio/mix_final.wav && cp ../deliverables/TheHiddenEconomy_bn.* out/
+mkdir -p audio out && bash scripts/mix.sh && cp ../deliverables/TheHiddenEconomy_bn.* ../deliverables/shot_list.csv out/
 ```
 
 ```bash

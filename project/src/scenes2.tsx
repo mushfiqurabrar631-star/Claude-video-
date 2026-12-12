@@ -4,6 +4,7 @@ import {Abs, Appear, Card, Count, Flag, Headline, Kicker, prog, RedRule, Source,
 import {Icon} from './icons';
 import {AsiaMap, BDMap, WorldMap, BD} from './maps';
 import {Chain, List, SectionCard, Stamp} from './parts';
+import {GhostNode, LoopArrow, Marker, ScanLine, Traveler, WordByWord} from './blueprint';
 import type {SceneDef} from './scenes1';
 
 const ALL = ['dhaka', 'ctg', 'khulna', 'rajshahi', 'sylhet', 'rangpur', 'barishal', 'mymensingh', 'bogura', 'cumilla', 'jessore', 'dinajpur', 'coxs', 'tangail', 'noakhali', 'pabna'];
@@ -43,6 +44,8 @@ const S4c: React.FC = () => {
       </svg>
       <Abs x={960} y={740} center><Appear at={U(77)}><Headline size={50} style={{whiteSpace: 'nowrap'}}>একই বাজার, এক হিসাব আরেকটার <span style={{color: C.red}}>প্রায় দ্বিগুণ</span></Headline></Appear></Abs>
       <Abs x={960} y={840} center><Appear at={U(78)}><Kicker size={32} color={C.paper}>দুটো হিসাব আলাদা পদ্ধতির; এগুলো যোগ বা গড় করা হয়নি</Kicker></Appear></Abs>
+      {/* blueprint #20: the question mark remains between the two report cards */}
+      <Abs x={892} y={420} center><div style={{opacity: 0.85 * prog(t, U(76) + 0.6, 0.6), fontFamily: F.display, fontWeight: 800, fontSize: 150, color: C.red, textShadow: '0 4px 30px rgba(0,0,0,0.8)'}}>?</div></Abs>
     </>
   );
 };
@@ -59,8 +62,8 @@ const S4d: React.FC = () => {
       <Abs x={140} y={310}>
         <Appear at={U(80)}>
           <Kicker size={30} color={C.paper}>মাসে গড়ে প্রায়</Kicker>
-          <Headline size={128} color={C.red} style={{lineHeight: 1.1}}><Count at={U(80) + 0.5} to={2185} dur={2.4} /> কোটি টাকা</Headline>
-          <Kicker size={30} color={C.paper}>আগস্ট ২০২৫ থেকে জুন ২০২৬</Kicker>
+          <Headline size={128} color={C.red} style={{lineHeight: 1.1}}>৳<Count at={U(80) + 0.5} to={2185} dur={2.4} /> কোটি</Headline>
+          <div style={{display: 'flex', gap: 18, alignItems: 'center'}}><Kicker size={30} color={C.paper}>আগস্ট ২০২৫ থেকে জুন ২০২৬</Kicker><div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 26, color: C.paper, background: C.red, padding: '2px 14px'}}>শুধু কার্ড</div></div>
         </Appear>
       </Abs>
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
@@ -92,6 +95,9 @@ const S4e: React.FC = () => (
     <Abs x={1060} y={160} w={780}>
       <Appear at={U(82)}><Headline size={56}>টাকার চলাচল <span style={{color: C.red}}>অনেক দ্রুত</span></Headline></Appear>
     </Abs>
+    {/* blueprint #22: seller stays central; the district is not named or invented */}
+    <Abs x={1060} y={830} w={780}><Appear at={U(83)}><Kicker size={30} color={C.paper}>জেলার বিক্রেতা <span style={{color: C.red}}>→</span> দূরের ক্রেতা</Kicker></Appear></Abs>
+    <Recon at={U(83)} text="প্রতীকী রুট · কোনো নির্দিষ্ট জেলা বা বিক্রেতা নয়" />
     <List x={1060} y={340} size={38} gap={30} mark="icon" items={[
       {icon: 'wallet', text: 'দূরের বিক্রেতা, ঢাকার ক্রেতা', at: U(83)},
       {icon: 'ledger', text: 'লেনদেনের রেকর্ড থাকছে', at: U(84)},
@@ -141,7 +147,9 @@ const S5c: React.FC = () => (
       arcs={[{a: 'guangzhou', b: 'dhaka', at: W(91, 'চীন') + 0.3, dash: true, color: C.paper}, {a: 'delhi', b: 'dhaka', at: W(91, 'ভারতের') + 0.3, dash: true, color: C.paper}]} />
     <Abs x={1150} y={760} w={700}>
       <Appear at={U(92)}><Headline size={44}>অনলাইনেই খোঁজা, দরদাম, অর্ডার</Headline><Kicker size={28}>যোগাযোগ এখন অনেক সহজ</Kicker></Appear>
+      <Appear at={U(92) + 1.2} style={{marginTop: 18}}><Kicker size={30} color={C.paper}>অনলাইন খোঁজা সহজ; <span style={{color: C.red}}>আমদানি জটিল</span></Kicker></Appear>
     </Abs>
+    <Recon at={U(91)} text="উদাহরণ · সব আমদানি এক বা দুই দেশ থেকে আসে না" />
   </>
 );
 
@@ -153,6 +161,8 @@ const S5d: React.FC = () => {
       <Abs x={140} y={130} w={1640}><Appear at={U(93)}><Headline size={52}>খুঁজে পাওয়া আর <span style={{color: C.red}}>দেশে আনা</span> আলাদা কাজ</Headline></Appear></Abs>
       <Chain y={500} x0={190} x1={1730} labelSize={30} items={gates.map(([ic, l, k], i) => ({icon: ic, label: l, at: W(94, k), hi: i === 5}))} />
       <Abs x={960} y={790} center><Appear at={W(94, 'সবই এখনো')}><Headline size={42} color={C.paperDim} style={{whiteSpace: 'nowrap'}}>সবই এখনো আগের মতো লাগে</Headline></Appear></Abs>
+      {/* blueprint #24: container scan line; no fake customs interface */}
+      <ScanLine at={W(94, 'কাস্টমস')} x={0} y={300} w={1920} h={420} dur={1.8} />
     </>
   );
 };
@@ -231,6 +241,7 @@ const S6b: React.FC = () => (
 );
 
 const S6c: React.FC = () => {
+  const t = useT();
   const it = [['শুধু পোশাক নয়', 'box', U(111)], ['হস্তশিল্প', 'hand', W(112, 'হস্তশিল্প')], ['পাটের পণ্য', 'pallet', W(112, 'পাটের')], ['চামড়ার জিনিস', 'tag', W(112, 'চামড়ার')], ['ঘর সাজানোর পণ্য', 'home', W(112, 'ঘর সাজানোর')], ['বিশেষ খাবার', 'box', W(112, 'বিশেষ খাবার')]] as const;
   return (
     <>
@@ -240,6 +251,12 @@ const S6c: React.FC = () => {
             <div style={{display: 'flex', alignItems: 'center', gap: 22}}><Icon name={ic} at={a} size={80} color={i === 0 ? C.paperDim : C.red} /><Headline size={40} color={i === 0 ? C.paperDim : C.paper}>{l}</Headline></div>
           </Card>
         ))}
+      </div>
+      {/* blueprint #26: a nakshi-kantha running stitch threads the products and becomes a route line */}
+      <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', clipPath: `inset(0 ${(1 - prog(t, W(112, 'হস্তশিল্প'), 6.0, E.inOut)) * 100}% 0 0)`}}>
+        <svg width={1920} height={1080}>
+          <path d="M150 640 C 500 580, 700 700, 960 640 S 1500 580, 1780 640" pathLength={1} fill="none" stroke={C.paper} strokeWidth={3} strokeDasharray="0.012 0.008" opacity={0.75} />
+        </svg>
       </div>
     </>
   );
@@ -264,16 +281,17 @@ const S6e: React.FC = () => (
   <>
     <Abs x={170} y={150}>
       <Card at={U(116)} w={940} tilt={-1}>
-        <div style={{fontSize: 28, fontWeight: 700, color: '#6a1418'}}>বাংলাদেশ ব্যাংক · সার্কুলার · ১৫ জুন ২০২৬</div>
+        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}><div style={{fontSize: 28, fontWeight: 700, color: '#6a1418'}}>বাংলাদেশ ব্যাংক · সার্কুলার · ১৫ জুন ২০২৬</div><div style={{fontSize: 20, fontWeight: 700, color: '#555', fontFamily: 'monospace'}}>FEPD-1 · No. 12</div></div>
         <div style={{fontSize: 40, fontWeight: 800, marginTop: 12, lineHeight: 1.35}}>স্বীকৃত আন্তর্জাতিক অনলাইন মার্কেটপ্লেসে পণ্য তুলে সরাসরি বিদেশি ক্রেতার কাছে বিক্রির নিয়ম সহজ</div>
         <div style={{height: 2, background: '#222', margin: '22px 0'}} />
-        <div style={{fontSize: 30, fontWeight: 700}}>প্রতি চালানে সর্বোচ্চ</div>
-        <div style={{fontSize: 96, fontWeight: 800, color: C.red, lineHeight: 1.2}}>৫,০০০ ডলার</div>
+        <div style={{fontSize: 30, fontWeight: 700}}><Marker at={W(118, 'প্রতি চালানে')}>প্রতি চালানে সর্বোচ্চ</Marker></div>
+        <div style={{fontSize: 96, fontWeight: 800, color: C.red, lineHeight: 1.2}}><Marker at={W(118, '৫ হাজার')}>৫,০০০ ডলার</Marker></div>
         <div style={{fontSize: 21, fontWeight: 500, color: '#555', marginTop: 10}}>তথ্য কার্ড: স্ক্রিপ্টের সারাংশ থেকে তৈরি; আসল সার্কুলারের ছবি নয়</div>
       </Card>
     </Abs>
     <Abs x={1250} y={230} w={560}><Appear at={U(115)}><Kicker size={34} color={C.red}>নীতিতেও কিছু বদল</Kicker><Headline size={50}>বি-টু-সি রপ্তানি নির্দেশনা</Headline></Appear></Abs>
-    <Source at={U(116)}>সূত্র: বিএসএস, বাংলাদেশ ব্যাংকের বি-টু-সি রপ্তানি নির্দেশনা (১৫ জুন ২০২৬)</Source>
+    <Source at={U(116)}>সূত্র: বাংলাদেশ ব্যাংক, FEPD-1 সার্কুলার নং ১২ (১৫ জুন ২০২৬); বিএসএস</Source>
+    <Flag at={U(118)} x={1250} y={560} text="হুবহু শব্দ ও ব্যতিক্রম মূল PDF-এ যাচাই বাকি" />
   </>
 );
 
@@ -316,6 +334,8 @@ const S6g: React.FC = () => {
       </Abs>
       <Chain y={520} x0={220} x1={1700} labelSize={28} items={nodes.map(([ic, l], i) => ({icon: ic, label: l, at: U(124) + i * 0.5, hi: i === 4}))} />
       <Abs x={960} y={520} center><div style={{opacity: brk, transform: `scale(${1.5 - 0.5 * brk})`}}><Icon name="alert" at={W(124, 'নির্ভরযোগ্য না হলে')} size={90} color={C.red} /></div></Abs>
+      {/* blueprint #29: the shipment stalls at each bottleneck on the way */}
+      <Traveler pts={[0, 1, 2, 3, 4].map((i) => [220 + 370 * i, 410] as [number, number])} ts={[0, 1, 2, 3, 4].map((i) => U(124) + 0.6 + i * 1.3)} move={0.7} size={40} />
       <Abs x={960} y={780} center><Appear at={W(124, 'আন্তর্জাতিক ব্র্যান্ড')}><Headline size={42} style={{whiteSpace: 'nowrap'}}>পুরো পথ নির্ভরযোগ্য না হলে <span style={{color: C.red}}>আন্তর্জাতিক ব্র্যান্ড</span> হয় না</Headline></Appear></Abs>
     </>
   );
@@ -359,6 +379,8 @@ const S7c: React.FC = () => {
       <Abs x={cx} y={cy - 80} center><Headline size={140}>{bn(Math.round(val))}</Headline></Abs>
       <Abs x={cx} y={cy + 30} center><Kicker size={34} color={C.paper}>১০০-তে</Kicker></Abs>
       <Abs x={cx} y={cy + 110} center><Appear at={U(130)}><Kicker size={28} color={C.paper} style={{whiteSpace: 'nowrap', textAlign: 'center'}}>আন্তর্জাতিক বাণিজ্য বিভাগের স্কোর · সামগ্রিক স্কোর নয়</Kicker></Appear></Abs>
+      {/* blueprint #31: 51.89 rounds to 52; category only */}
+      <Abs x={cx} y={cy + 160} center><Appear at={W(130, '৫২') + 0.8}><div style={{fontFamily: 'monospace', fontWeight: 700, fontSize: 24, color: C.paperDim, whiteSpace: 'nowrap'}}>রিপোর্টে ৫১.৮৯ → রাউন্ড করে ৫২</div></Appear></Abs>
       <Abs x={1000} y={170} w={820}><Appear at={U(130)}><Kicker size={30} color={C.red}>বিশ্বব্যাংক · বিজনেস রেডি ২০২৫</Kicker><Headline size={46}>আন্তর্জাতিক বাণিজ্যে বাংলাদেশ</Headline></Appear></Abs>
       <List x={1000} y={400} w={840} size={34} gap={26} items={[
         {text: 'জাতিসংঘের মূল্যায়ন: কাগজবিহীন সীমান্ত-বাণিজ্যের প্রস্তুতিতে এখনো অনেক পিছিয়ে', at: U(131)},
@@ -380,7 +402,7 @@ const S7d: React.FC = () => {
     <>
       <Abs x={140} y={250} w={640}>
         <Appear at={U(133)}><Kicker size={30} color={C.paper}>দেশের ভেতরে</Kicker><div style={{display: 'flex', alignItems: 'center', gap: 20}}><Icon name="truck" at={U(133)} size={110} /><Headline size={44}>একটা কুরিয়ার কোম্পানিই যথেষ্ট</Headline></div></Appear>
-        <Appear at={U(134)} style={{marginTop: 60}}><Kicker size={30} color={C.red}>বিদেশে পাঠাতে</Kicker><Headline size={44}>লাগে সবার একসঙ্গে কাজ</Headline></Appear>
+        <Appear at={U(134)} style={{marginTop: 60}}><Kicker size={30} color={C.red}>বিদেশে পাঠাতে</Kicker><Headline size={44}>লাগে পুরো ব্যবস্থার সমন্বয়</Headline></Appear>
       </Abs>
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
         <circle cx={cx} cy={cy} r={r} fill="none" stroke="#c9a54a" strokeWidth={3} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ring} transform={`rotate(-90 ${cx} ${cy})`} />
@@ -420,8 +442,13 @@ const S8c: React.FC = () => {
       <Chapter n="১" title="আস্থা" at={U(137)} />
       <div style={{position: 'absolute', left: 140, top: 330, display: 'flex', gap: 40}}>
         <Card at={U(138)} w={330} dark><Kicker size={26}>ছবিতে যা দেখা</Kicker><div style={{height: 150, background: '#b23a3f', marginTop: 12}} /><Kicker size={26} color={C.paper}>রঙ · মাপ · মান</Kicker></Card>
-        <Card at={W(138, 'হাতে পান')} w={330} dark><Kicker size={26}>হাতে যা আসে</Kicker><div style={{height: 110, width: 200, background: '#556070', marginTop: 12}} /><Kicker size={26} color={C.red}>অন্য রঙ · অন্য মাপ · খারাপ মান</Kicker></Card>
+        <div style={{position: 'relative', transform: t > W(138, 'অন্য রঙ') && t < W(138, 'অন্য রঙ') + 0.5 ? `translate(${Math.sin(t * 90) * 3}px, ${Math.cos(t * 70) * 2}px)` : undefined}}>
+          <Card at={W(138, 'হাতে পান')} w={330} dark><Kicker size={26}>হাতে যা আসে</Kicker><div style={{height: 110, width: 200, background: '#556070', marginTop: 12}} /><Kicker size={26} color={C.red}>অন্য রঙ · অন্য মাপ · খারাপ মান</Kicker></Card>
+          {/* blueprint #33: red outline marks the mismatch */}
+          <div style={{position: 'absolute', inset: -10, border: `4px solid ${C.red}`, opacity: prog(t, W(138, 'অন্য রঙ'), 0.3), transform: `scale(${1.08 - 0.08 * prog(t, W(138, 'অন্য রঙ'), 0.3)})`}} />
+        </div>
       </div>
+      <Recon at={U(138)} text="প্রতীকী উদাহরণ · কোনো আসল ক্রেতার অভিযোগ নয়" />
       <List x={980} y={330} size={34} gap={16} items={[
         {text: 'আগাম টাকা দিয়ে পণ্য না পাওয়া', at: W(139, 'আগাম টাকা')},
         {text: 'ভুয়া পেজ', at: W(139, 'ভুয়া পেজ')},
@@ -439,9 +466,20 @@ const S8c: React.FC = () => {
   );
 };
 
-const S8d: React.FC = () => (
+const S8d: React.FC = () => {
+  const t = useT();
+  return (
   <>
     <Chapter n="২" title="টাকার ঝুঁকি" at={U(141)} />
+    {/* blueprint #34: the parcel route reverses back to the seller; unsold stock piles up; no money values */}
+    <LoopArrow x={1193} y={360} r={60} at={W(144, 'পার্সেল না নিলে')} />
+    <div style={{position: 'absolute', left: 1700, top: 760}}>
+      {Array.from({length: 6}).map((_, i) => {
+        const p = prog(t, W(144, 'পার্সেল না নিলে') + 0.3 + i * 0.25, 0.35, E.out);
+        return <div key={i} style={{position: 'absolute', left: (i % 2) * 70 - (i > 3 ? 35 : 0), top: -Math.floor(i / 2) * 52 - (1 - p) * 60, width: 64, height: 48, background: '#8a6a43', border: '2px solid #5a4329', opacity: p}} />;
+      })}
+      <div style={{position: 'absolute', left: -30, top: 70, fontFamily: F.sans, fontWeight: 600, fontSize: 22, color: C.paperDim, whiteSpace: 'nowrap', opacity: prog(t, W(144, 'বিক্রেতার ঘাড়েই'), 0.4)}}>ফেরত পণ্য</div>
+    </div>
     <Chain y={520} x0={260} x1={1660} items={[
       {icon: 'megaphone', label: 'বিজ্ঞাপনে খরচ', sub: 'অর্ডার না-ও আসতে পারে', at: U(142)},
       {icon: 'cross', label: 'COD অর্ডার বাতিল', at: U(143)},
@@ -449,7 +487,8 @@ const S8d: React.FC = () => (
       {icon: 'person', label: 'বিক্রেতার ঘাড়ে', at: W(144, 'বিক্রেতার ঘাড়েই'), hi: true},
     ]} />
   </>
-);
+  );
+};
 
 const S8e: React.FC = () => {
   const t = useT();
@@ -462,6 +501,11 @@ const S8e: React.FC = () => {
         <Abs x={150} y={400}><Appear at={U(146) + 1.2} x={-10}><div style={{display: 'flex', alignItems: 'center', gap: 14}}><div style={{background: 'rgba(12,13,15,0.85)', border: `2px solid ${C.lineDim}`, padding: '12px 26px'}}><Headline size={40}>পুরো ব্যবসা</Headline></div><div style={{width: 70, height: 2, background: C.line}} /></div></Appear></Abs>
         <Abs x={720} y={700}><Appear at={U(146) + 0.6} x={10}><div style={{display: 'flex', alignItems: 'center', gap: 14}}><div style={{width: 70, height: 2, background: C.line}} /><Kicker size={32} color={C.paper}>একটা পেজ</Kicker></div></Appear></Abs>
       </div>
+      {/* blueprint #35: the single storefront disconnects; other channels stay faint as unused alternatives */}
+      <GhostNode x={420} y={815} at={U(146) + 1.6} icon="laptop" label="নিজের ওয়েবসাইট" a={0.45 * (1 - 0.5 * (1 - gone))} />
+      <GhostNode x={820} y={815} at={U(146) + 1.8} icon="shop" label="মার্কেটপ্লেস" a={0.45 * (1 - 0.5 * (1 - gone))} />
+      <GhostNode x={1220} y={815} at={U(146) + 2.0} icon="phone" label="ক্রেতার তালিকা" a={0.45 * (1 - 0.5 * (1 - gone))} />
+      <Abs x={960} y={540} center><div style={{opacity: (1 - gone) * (t < W(146, 'থেমে যায়') + 2 ? 1 : 0), fontFamily: F.sans, fontWeight: 800, fontSize: 34, color: C.red, border: `3px solid ${C.red}`, padding: '8px 20px', background: 'rgba(12,13,15,0.8)', whiteSpace: 'nowrap'}}>সংযোগ বিচ্ছিন্ন</div></Abs>
       <List x={1150} y={380} size={40} gap={30} mark="icon" items={[
         {icon: 'chip', text: 'অ্যালগরিদম বদলালে', at: hits[0]},
         {icon: 'money', text: 'বিজ্ঞাপনের খরচ বাড়লে', at: hits[1]},
@@ -480,10 +524,14 @@ const S8f: React.FC = () => {
       <Abs x={1050} y={150} w={800}><Appear at={U(147)}><Kicker size={30} color={C.paper}>শুরুর সেই ১৩ দিন</Kicker><Headline size={50}>এই ঝুঁকির সবচেয়ে বড় উদাহরণ</Headline></Appear></Abs>
       <Abs x={1050} y={380} w={800}>
         <Appear at={U(148)}>
-          <Kicker size={28} color={C.red}>জুলাই ২০২৪ · ই-ক্যাবের দাবি</Kicker>
-          <Headline size={128} color={C.red} style={{lineHeight: 1.1}}>~<Count at={W(148, '৯৫ শতাংশ') - 0.5} to={95} dur={1.0} group={false} />%</Headline>
-          <Headline size={40}>ই-কমার্স লেনদেন থেমে</Headline>
-          <Kicker size={22} style={{marginTop: 6}}>সংগঠনের বক্তব্য; নিরীক্ষিত সার্বিক পরিমাপ নয়</Kicker>
+          {/* blueprint #36: the 95% is an attributed quote card, kept separate from any context imagery */}
+          <div style={{borderLeft: `6px solid ${C.red}`, paddingLeft: 26, background: 'rgba(12,13,15,0.6)', paddingTop: 10, paddingBottom: 14}}>
+            <Kicker size={28} color={C.red}>“ই-ক্যাবের বক্তব্য” · জুলাই ২০২৪</Kicker>
+            <Headline size={40}>প্রায়</Headline>
+            <Headline size={128} color={C.red} style={{lineHeight: 1.0}}><Count at={W(148, '৯৫ শতাংশ') - 0.5} to={95} dur={1.0} group={false} />%</Headline>
+            <Headline size={40}>লেনদেন থেমে ছিল</Headline>
+            <Kicker size={22} style={{marginTop: 6}}>সংগঠনের বক্তব্য; নিরীক্ষিত সার্বিক পরিমাপ নয়</Kicker>
+          </div>
         </Appear>
         <Appear at={U(149)} style={{marginTop: 30}}><Headline size={38} color={C.paper}>দোকান ছিল না, ছিল শুধু একটা পেজ</Headline></Appear>
         <Appear at={U(150)}><Headline size={38} color={C.red}>পেজ না খুললে ব্যবসাও চলে না</Headline></Appear>
@@ -491,6 +539,14 @@ const S8f: React.FC = () => {
       <Source at={U(148)}>সূত্র: ই-ক্যাব, বিজনেস পোস্টে প্রকাশিত</Source>
     </>
   );
+};
+
+// blueprint #37: once the four channels are named, a frame locks around them as one stable system
+const LockFrame: React.FC<{at: number}> = ({at}) => {
+  const t = useT();
+  const p = prog(t, at, 0.5, E.out);
+  const pad = (1 - p) * 60;
+  return <div style={{position: 'absolute', left: 110 - pad, top: 330 - pad, width: 1700 + pad * 2, height: 300 + pad * 2, border: `3px solid ${C.red}`, opacity: p * 0.9}}><div style={{position: 'absolute', right: 14, top: -34, fontFamily: F.sans, fontWeight: 700, fontSize: 24, color: C.red, opacity: p}}>একসঙ্গে চারটি</div></div>;
 };
 
 const S8g: React.FC = () => (
@@ -502,6 +558,7 @@ const S8g: React.FC = () => (
       {icon: 'phone', label: 'ক্রেতার ফোন নম্বরের তালিকা', at: W(151, 'ক্রেতার ফোন')},
       {icon: 'card', label: 'কয়েক রকম পেমেন্ট', at: W(151, 'কয়েক রকম')},
     ]} />
+    <LockFrame at={W(151, 'কয়েক রকম') + 0.6} />
     <Abs x={250} y={720}><Appear at={U(152)}><Headline size={46}>একটা পেজ খোলা: <span style={{color: C.paperDim}}>খুব সহজ</span></Headline></Appear></Abs>
     <Abs x={250} y={800}><Appear at={U(153)}><Headline size={46}>বছরের পর বছর টিকে থাকা প্রতিষ্ঠান: <span style={{color: C.red}}>অনেক কঠিন</span></Headline></Appear></Abs>
   </>
@@ -533,6 +590,7 @@ const S9c: React.FC = () => {
         <line x1={940} y1={1080} x2={940} y2={720} stroke={C.paper} strokeWidth={3} strokeDasharray="20 18" />
       </svg>
       <Abs x={960} y={140} center><Appear at={U(158)}><Headline size={58} style={{whiteSpace: 'nowrap'}}>বাংলাদেশের সামনে <span style={{color: C.red}}>দুটো রাস্তা</span></Headline></Appear></Abs>
+      <Recon at={U(158) + 0.5} text="ধারণাগত পথ · প্রকৃত বাণিজ্যপ্রবাহের তথ্য নয়" />
       <Abs x={120} y={250} w={560}><Appear at={U(159)}><Headline size={50} color={C.paper}>আমদানি করে বিক্রি</Headline><Kicker size={28}>দেশে ব্যবসা আর কাজ তৈরি হয়</Kicker></Appear></Abs>
       <Abs x={1300} y={250} w={580}><Appear at={U(161)}><Headline size={50} color={C.red}>দেশের পণ্য বিদেশে</Headline><Kicker size={28} color={C.paper}>উৎপাদন বাড়ে · দামের বড় অংশ দেশে থাকে · ডলার আসে</Kicker></Appear></Abs>
       <Abs x={960} y={560} center><Appear at={U(163)}><Kicker size={30} color={C.paper} style={{whiteSpace: 'nowrap', background: 'rgba(12,13,15,0.8)', padding: '6px 16px'}}>দুটোরই দরকার আছে</Kicker></Appear></Abs>
@@ -585,6 +643,9 @@ const S9e: React.FC = () => {
         </Abs>
       ))}
       <Abs x={960} y={130} center><Appear at={U(167)}><Kicker size={32} color={C.paper} style={{whiteSpace: 'nowrap'}}>একটা ছোট অনলাইন দোকান, শুরুতে কয়েকটা ছবি</Kicker></Appear></Abs>
+      {/* blueprint #40: callback; a parcel rides the completed route, ending in the network caption */}
+      <Traveler pts={pts.map((p) => [p.x, p.y - 95] as [number, number])} ts={pts.map((p) => p.at)} size={36} move={0.45} />
+      <Abs x={960} y={770} center><Appear at={W(168, 'হাজার মাইল') + 0.6}><Kicker size={30} color={C.paper} style={{whiteSpace: 'nowrap'}}>একটি ছোট অনলাইন দোকান <span style={{color: C.red}}>→</span> একটি অর্থনৈতিক নেটওয়ার্ক</Kicker></Appear></Abs>
       <Abs x={960} y={850} center><Appear at={U(169)}><Headline size={50} style={{whiteSpace: 'nowrap'}}>বাজারের ঠিকানা বদলে গেছে। <span style={{color: C.red}}>ব্যবসার সীমানাও।</span></Headline></Appear></Abs>
     </>
   );
@@ -605,7 +666,13 @@ const S9f: React.FC = () => {
         ]} />
         <Abs x={400} y={640}><Appear at={U(173)}><Kicker size={30} color={C.paper}>ভবিষ্যতের বাজার তাদের,</Kicker></Appear></Abs>
       </div>
-      <Abs x={960} y={470} center>
+      <div style={{position: 'absolute', inset: 0, opacity: 0.55 * title}}>
+        <WorldMap at={UE(173) - 0.2} hi={['050']} scale={1.0} ty={40} nodes={[{k: 'dhaka', at: UE(173), label: false, color: C.red}, {k: 'europe', at: UE(173) + 0.3, label: false}]} arcs={[{a: 'dhaka', b: 'europe', at: UE(173) + 0.2}]} />
+      </div>
+      <Abs x={960} y={200} center w={1600}>
+        <div style={{opacity: title}}><WordByWord at={UE(173) + 0.35} gap={0.14} size={50} text="আমরা কি শুধু ক্রেতা, নাকি বিশ্ববাজারের বিক্রেতাও?" redFrom={4} /></div>
+      </Abs>
+      <Abs x={960} y={540} center>
         <div style={{opacity: title, transform: `scale(${0.94 + 0.06 * title})`, textAlign: 'center'}}>
           <div style={{fontFamily: 'Georgia, serif', fontWeight: 700, fontSize: 104, color: C.paper, letterSpacing: 6, whiteSpace: 'nowrap'}}>THE HIDDEN ECONOMY</div>
           <div style={{width: 520 * title, height: 6, background: C.red, margin: '18px auto'}} />

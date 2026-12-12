@@ -3,7 +3,7 @@
 ## Delivered files
 | File | Spec |
 |---|---|
-| `TheHiddenEconomy_master_clean_1080p25.mp4` | 1920×1080, 25 fps, H.264, AAC 48 kHz stereo, 12:30.0; no subtitles |
+| `TheHiddenEconomy_master_clean_1080p25.mp4` | 1920×1080, 25 fps, H.264, AAC 48 kHz stereo, 12:32.0 (v4); no subtitles |
 | `TheHiddenEconomy_master_bnsubs_1080p25.mp4` | Same, with burned-in Bengali subtitles (libass complex shaping) |
 | `TheHiddenEconomy_proof_of_look_30s.mp4` | First 30 s of the subtitled master (proof-of-look) |
 | `TheHiddenEconomy_bn.srt` / `.ass` | 274 Bengali subtitle cues |
@@ -73,3 +73,27 @@ What changed in v3:
 Known limits:
 - The only real footage is drone footage. Street, market, port and rickshaw clips were found on Wikimedia Commons, but downloading them kept failing with HTTP 429 for about an hour, so they are not in the cut.
 - Subtitles still repeat on-screen text in a few shots (for example, the three questions at 56–67 s).
+
+## v4 QC (12 Dec 2026): shot-by-shot editing blueprint applied
+
+Source: `THE_HIDDEN_ECONOMY_SHOT_BY_SHOT_PREMIUM_EDITING_BLUEPRINT.xlsx` (41 shots, Sources, Fact QC and Animation Bible sheets). Shot-by-shot results are in `BLUEPRINT_COVERAGE.md`; `shot_list.csv` has two new columns, `blueprint shot` and `blueprint v4 change`.
+
+| Check | Result |
+|---|---|
+| Streams | H.264 1920×1080 25 fps (18,800 frames) + AAC 48 kHz stereo, 752.0 s; preview 1280×720, 752.0 s |
+| Loudness (subtitled master) | −14.0 LUFS integrated, true peak −1.4 dBFS, LRA 3.3 LU |
+| Black (≥0.4 s, pix_th 0.08) | 583.3 s: the intended chapter 8 black card. 622.6–625.6 s: flagged, but it is the existing 3D tower plate opening on a dark stage with the risk 3 title typing on (unchanged from v3), not a black frame |
+| Freezes (≥4 s) | none |
+| Script | voice audio unchanged; no sentence added, removed or altered; subtitles unchanged |
+| Spot frames | 1.25, 2.3, 6.5, 13, 19.5, 39, 46, 83, 102.6, 104, 115, 130, 150, 172, 182, 192, 200, 224, 232, 241, 275, 308, 325, 338, 380, 391, 466, 498, 557, 597, 620, 631, 645, 657, 690, 728, 749 s rendered and checked. One overlap was found and fixed (the e-CAB figure wrapped over the 13-day timeline). Subtitled master checked at 13, 20.5, 241 and 750.5 s: no collisions with the new graphics |
+
+What changed in v4:
+- New motion system in `src/blueprint.tsx`: 2-frame flash, order slips, signal bars, no-signal texture, 13-day timeline, marker highlight, travelling parcel, route pulses, blank ledger, shutter freeze, status flip, receipt, word-by-word question, country grid, return loop, ghost channels, scan line.
+- Fact treatment tightened to the blueprint's Fact QC sheet: the profit scene no longer uses made-up cost shares (receipt with no amounts, remainder "?"); e-CAB figures carry their own source tags; market estimates keep separate cards with a question mark; route maps and the seller's district are labelled illustrative; the circular shows FEPD-1 No. 12 with a "verify the exact wording in the PDF" flag; the B-READY score shows 51.89 → 52, category only.
+- Sound: 213 synthesized Foley/UI cues (`scripts/sfx_blueprint.py`). Music: near-silent cold open, ~1.2 s low-pass muffle at the blackout, dips at "কেউ নিশ্চিত জানে না", under the circular's wording and at the score. New two-pass mix script `scripts/mix.sh`.
+- End: 2 s natural tail added (750.0 → 752.0 s) so the closing question and title hold readably, then fade to black.
+
+Still open against the blueprint:
+- Real footage for the 30 shots that ask for it, report screenshots and official logos: not reachable from this environment (stock sites, Wikimedia Commons and the e-CAB, UNCTAD, Bangladesh Bank and World Bank sites are blocked). Status stays TO SOURCE / DOWNLOAD.
+- The B-READY conflict from v2 is still open: the blueprint gives 51.89 (→52); a news report gives 54. Not checked against the World Bank PDF in this session.
+- The circular's exact $5,000 wording ("per shipment" in the narration, "per transaction" in the blueprint) and the under-$1,000 exception have not been checked against the official PDF.

@@ -1,6 +1,6 @@
 # Original synthesized score + SFX (no third-party audio). 48 kHz stereo.
 import numpy as np, json, wave
-SR=48000; TOT=750.0; N=int(SR*TOT)
+SR=48000; TOT=752.0; N=int(SR*TOT)
 A=json.load(open('src/data/align.json'))
 U=lambda i:A[i]['start']; UE=lambda i:A[i]['end']
 t=np.arange(N)/SR
@@ -58,10 +58,29 @@ for (a,b,name) in [(U(88),U(125),'s5'),(U(125),U(135),'s7'),(U(155),U(171),'s9')
     while x<b:
         add(pluck(note(ch[k%len(ch)]))*0.10,x,0,pan=0.4*np.sin(k)); x+=0.9 if name!='s9' else 1.2; k+=1
 # master music envelope: global level, near-silence around shutdown recall and before final question
-mus_env=env([(0,0.0),(0.3,0.55),(U(2),0.55),(U(4),0.45),(U(21),0.5),(U(135),0.5),
+# v4 (blueprint): near-silent cold open; dips at "কেউ নিশ্চিত জানে না" (#20), the B-READY score (#31),
+# under the circular's legal wording (#28); natural tail to 752 s (#41)
+import re as _re
+def _clean(x): return _re.sub(r'[\s,।?:"“”\-–]','',x)
+def _wl(x): return sum(3 if _re.match(r'[০-৯0-9]',c) else 1 for c in x)
+def W(i,sub):
+    f=_clean(A[i]['text']); k=f.index(_clean(sub))
+    return A[i]['start']+_wl(f[:k])/_wl(f)*(A[i]['end']-A[i]['start'])
+mus_env=env([(0,0.0),(1.0,0.18),(U(2),0.45),(U(4),0.45),(U(21),0.5),
+              (U(74)-0.3,0.5),(U(74)+0.1,0.08),(UE(74)+0.2,0.08),(UE(74)+1.2,0.5),
+              (U(116)-0.3,0.5),(U(116)+0.3,0.28),(UE(118),0.28),(U(119)+0.5,0.5),
+              (W(130,'৫২')-0.3,0.5),(W(130,'৫২')+0.1,0.1),(UE(130)+0.4,0.1),(UE(130)+1.4,0.5),
+              (U(135),0.5),
               (U(147)-1.0,0.45),(U(147)+0.5,0.06),(UE(150),0.06),(U(151)+0.5,0.45),
-              (UE(170),0.45),(U(171)-0.3,0.03),(U(172)+0.5,0.03),(U(173),0.35),(UE(173),0.55),(749.0,0.55),(750,0.0)])
+              (UE(170),0.45),(U(171)-0.3,0.03),(U(172)+0.5,0.03),(U(173),0.35),(UE(173),0.55),(750.6,0.5),(752,0.0)])
 L*=mus_env.astype(np.float32); R*=mus_env.astype(np.float32)
+def _lp(x,a=0.985):
+    y=np.empty_like(x); acc=0.0
+    for n in range(len(x)): acc=a*acc+(1-a)*x[n]; y[n]=acc
+    return y*6
+_a,_b=int((W(2,'বন্ধ ছিল')-0.1)*SR),int((W(2,'বন্ধ ছিল')+1.3)*SR)
+_m=np.sin(np.linspace(0,np.pi,_b-_a))
+for ch in (L,R): ch[_a:_b]=ch[_a:_b]*(1-_m)+_lp(ch[_a:_b].astype(np.float64)).astype(np.float32)*_m
 music=np.stack([L,R],1)
 music/= np.abs(music).max()+1e-9
 music*=0.5
@@ -93,7 +112,7 @@ sadd(powerdown(),U(2)+2.4,0.35); sadd(powerdown(),U(148)+5.0,0.3)
 for i in [21,40,55,71,88,106,125,135,154]:
     sadd(whoosh(),U(i)-0.9,0.35,pan=-0.3); sadd(boom(1.6,55),U(i)-0.05,0.45)
 for a in [U(37), U(118)]: sadd(thud(),a,0.5)
-sadd(boom(3.0,40),UE(173)+0.25,0.7)
+sadd(boom(3.0,40),UE(173)+0.25,0.55)
 sfx=np.stack([SL,SRR],1)
 def wr(name,x):
     x=np.clip(x,-1,1); y=(x*32767).astype('<i2')

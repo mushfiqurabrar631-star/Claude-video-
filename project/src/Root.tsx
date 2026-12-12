@@ -10,7 +10,7 @@ import {PLATES} from './plates';
 const withPlates = (a: SceneDef[]) => a.map((s) => (PLATES.get(s.C) ? {...s, plate: PLATES.get(s.C)} : s));
 
 const SCENES: SceneDef[] = withPlates([...SCENES1, ...SCENES2]).sort((a, b) => a.at - b.at);
-export const TOTAL = 750.0; // voice ends 746.79s; +3.2s composed end title
+export const TOTAL = 752.0; // voice ends 746.79s; +5.2s end title: final question word by word, then a natural tail (blueprint #41)
 
 const fontCss = `
 @font-face{font-family:AnekBangla;font-weight:100 800;font-stretch:75% 125%;src:url(${staticFile('fonts/anek-bangla-bengali-standard-normal.woff2')}) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1;}
@@ -79,6 +79,7 @@ const Film: React.FC<{offset?: number}> = ({offset = 0}) => {
           );
         })}
         <Finish />
+        {t > TOTAL - 0.6 && <div style={{position: 'absolute', inset: 0, background: '#000', opacity: Math.min(1, (t - (TOTAL - 0.6)) / 0.45)}} />}
       </AbsoluteFill>
     </TimeCtx.Provider>
   );
