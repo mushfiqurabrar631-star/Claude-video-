@@ -380,15 +380,14 @@ const S7c: React.FC = () => {
       <Abs x={cx} y={cy + 30} center><Kicker size={34} color={C.paper}>১০০-তে</Kicker></Abs>
       <Abs x={cx} y={cy + 110} center><Appear at={U(130)}><Kicker size={28} color={C.paper} style={{whiteSpace: 'nowrap', textAlign: 'center'}}>আন্তর্জাতিক বাণিজ্য বিভাগের স্কোর · সামগ্রিক স্কোর নয়</Kicker></Appear></Abs>
       {/* blueprint #31: 51.89 rounds to 52; category only */}
-      <Abs x={cx} y={cy + 160} center><Appear at={W(130, '৫২') + 0.8}><div style={{fontFamily: 'monospace', fontWeight: 700, fontSize: 24, color: C.paperDim, whiteSpace: 'nowrap'}}>রিপোর্টে ৫১.৮৯ → রাউন্ড করে ৫২</div></Appear></Abs>
+      <Abs x={cx} y={cy + 160} center><Appear at={W(130, '৫২') + 0.8}><div style={{fontFamily: 'monospace', fontWeight: 700, fontSize: 24, color: C.paperDim, whiteSpace: 'nowrap'}}>পিলার-গড় ৫১.৮৮ → প্রোফাইলে ৫২</div></Appear></Abs>
       <Abs x={1000} y={170} w={820}><Appear at={U(130)}><Kicker size={30} color={C.red}>বিশ্বব্যাংক · বিজনেস রেডি ২০২৫</Kicker><Headline size={46}>আন্তর্জাতিক বাণিজ্যে বাংলাদেশ</Headline></Appear></Abs>
       <List x={1000} y={400} w={840} size={34} gap={26} items={[
         {text: 'জাতিসংঘের মূল্যায়ন: কাগজবিহীন সীমান্ত-বাণিজ্যের প্রস্তুতিতে এখনো অনেক পিছিয়ে', at: U(131)},
         {text: 'কাস্টমসের কাজ আরও ডিজিটাল করা দরকার', at: W(132, 'কাস্টমসের'), red: true},
         {text: 'সরকারি দপ্তরের মধ্যে তথ্য আদান-প্রদান বাড়ানো দরকার', at: W(132, 'বিভিন্ন সরকারি'), red: true},
       ]} />
-      <Flag at={U(130) + 0.5} />
-      <Source at={U(130)}>সূত্র: World Bank, Business Ready 2025 (স্ক্রিপ্টে উল্লিখিত; প্রাথমিক রিপোর্টে যাচাই বাকি)</Source>
+      <Source at={U(130)}>সূত্র: World Bank, Business Ready 2025, Bangladesh economy profile, পৃ. ১ (Topic Scores) · জাতিসংঘের মূল্যায়ন: মূল নথি সরবরাহ করা হয়নি</Source>
     </>
   );
 };
@@ -706,7 +705,7 @@ export const SCENES2: SceneDef[] = [
   {at: U(122) - 0.3, bg: 'v7', C: S6g},
   {at: U(125) - 0.5, bg: 'v21', C: S7a},
   {at: U(126) - 0.3, bg: 'v99', tone: 'slate', C: S7b},
-  {at: U(130) - 0.3, bg: 'v7', C: S7c},
+  {at: U(131) + 2.2, bg: 'v7', C: S7c}, // U130 now on the white B-READY evidence board (scenes3)
   {at: U(133) - 0.3, bg: 'v21', C: S7d},
   {at: U(135) - 0.5, bg: 'v99', tone: 'black', C: S8a},
   {at: U(136) - 0.3, bg: 'v7', C: S8b},
@@ -723,4 +722,4 @@ export const SCENES2: SceneDef[] = [
   {at: U(171) - 0.3, bg: 'v99', tone: 'slate', C: S9f},
 ];
 
-export const SC2 = {S4d, S4e, S5b, S5d, S5f, S6b, S6c, S6d, S6g, S7b, S7d, S8c, S8d, S8e, S9b, S9d, S9e, S9f};
+export const SC2 = {S5e, S4d, S4e, S5b, S5d, S5f, S6b, S6c, S6d, S6g, S7b, S7d, S8c, S8d, S8e, S9b, S9d, S9e, S9f};

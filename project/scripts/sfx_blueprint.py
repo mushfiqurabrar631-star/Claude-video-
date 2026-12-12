@@ -92,7 +92,7 @@ C(roll(0.9), W(25, 'বদলে দিয়েছে') - 0.3, 0.5, -0.2); C(sw
 for w in ['ভিডিও', 'গুগলে', 'ওয়েবসাইটে', 'অর্ডার দিলেন']: C(click(2400, 0.02), W(29 if w != 'ভিডিও' else 28, w), 0.4)
 C(chime(), U(30) - 0.05, 0.3)
 # 9 UNCTAD: page turn, block-set impacts
-C(paper(0.5), U(32), 0.55); C(thud(110, 0.3), W(32, 'প্রায় ১৭'), 0.5); C(thud(100, 0.3), W(33, 'প্রায় ২৭'), 0.55)
+pass  # v5: the UNCTAD figures are now on the evidence board; cues below
 # 11 Facebook commerce: message pops, typing, tape
 C(pop(), U(44) + 0.2, 0.5); C(pop(), U(45), 0.5); C(keys(4), W(46, 'ঠিকানা নেওয়া') - 0.4, 0.35); C(pop(), W(46, 'ঠিকানা নেওয়া'), 0.5); C(tape(), W(46, 'কুরিয়ারে পার্সেল'), 0.4)
 # 12 COD: stamp, footsteps-like thuds, confirmation tone on the status flip
@@ -136,8 +136,7 @@ C(paper(0.5), U(116), 0.6); C(stamp(), U(116) + 0.6, 0.45); C(swipe(0.5), W(118,
 C(click(500, 0.05), U(120), 0.5); C(paper(0.5), U(121), 0.45)
 for k in range(5): C(beep(1200, 0.06), U(124) + 0.6 + k * 1.3, 0.25)
 # 31 B-READY: page turn, gauge ticks, restrained low hit
-C(paper(0.5), U(130), 0.5)
-for k in range(8): C(tick(), W(130, 'স্কোর') - 0.4 + k * 0.2, 0.3)
+pass  # v5: B-READY now on the evidence board; cues below
 C(thud(55, 0.6), W(130, '৫২'), 0.5)
 # 32 institutions: gate latch / stamp per institution
 for w in ['নীতিনির্ধারক', 'ব্যাংক', 'কাস্টমস', 'বন্দর', 'প্রযুক্তি']: C(click(800, 0.05), W(134, w), 0.45)
@@ -160,6 +159,10 @@ C(tick(), W(164, 'ভালো মানের'), 0.4); C(beep(2093, 0.08), W(16
 # 40 callback: opening alert motif transformed into one smooth connected signal; tape and scanner
 C(tape(0.4), W(168, 'গুদাম'), 0.25); C(beep(2093, 0.08), W(168, 'কুরিয়ারের'), 0.3)
 for k in range(3): C(beep(1568 + 200 * k, 0.25), W(168, 'হাজার মাইল') + 0.6 + k * 0.12, 0.25)
+# v5 evidence boards (STYLE B): page slide on entry, soft marker swipes on the highlights, pen circle on the B-READY 52
+for at in [U(32) - 0.3, U(36) - 0.3, U(130) - 0.3]: C(paper(0.45), at, 0.4, -0.2)
+C(swipe(0.35), W(32, '৪৩টি'), 0.22); C(swipe(0.35), W(32, 'প্রায় ১৭'), 0.22); C(swipe(0.35), W(33, 'প্রায় ২৭'), 0.22)
+C(swipe(0.4), W(36, 'রপ্তানি'), 0.22); C(swipe(0.35), U(37), 0.22); C(swipe(0.6), W(130, '৫২'), 0.25)
 for f, at, g, pan in cues: add(f, at, g, pan)
 x = np.stack([L, R], 1); x = np.clip(x * 0.6, -1, 1)
 with wave.open('audio/sfx_bp.wav', 'wb') as w:

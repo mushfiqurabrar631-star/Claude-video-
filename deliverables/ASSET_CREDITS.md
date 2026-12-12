@@ -25,3 +25,12 @@ Other open footage found but not downloadable (Wikimedia kept answering HTTP 429
 UI shown on phones is generic and labelled "প্রতীকী পুনর্নির্মাণ".
 
 ForgeGUI (connected at the user's request): 3D model and sound-effect generation returned "Generation locked, paid plan required"; no credits were spent. Tried again on 11 Dec 2026 at the user's request: same result (still locked). Its public library had no matching assets. Roblox Toolbox assets were not used because their licence does not clearly cover use outside Roblox.
+
+## v5 real media (from the user's asset zip; not committed to this public repo)
+
+| Asset | Where | Credit shown on screen | Licence status |
+|---|---|---|---|
+| Pexels-named clips 17560171, 18092455, 17648473, 15188949, 15665030 | H5, S3f, S4e, S6g, S7b | "আসল ফুটেজ · Pexels (ফাইলনাম অনুযায়ী) · নির্মাতা ও লিংক যাচাই বাকি" | NOT VERIFIED: add creator + URL |
+| Wikimedia-named photos: Market_in_Bangladesh, Chittagong-port, Container_yard_in_Port_Of_Chittagong, Cargo_Ship-ctg, Nakshi_Kantha_craftswoman, Working_conditions_of_Garment_workers_in_Bangladesh | S3c, S5d, S5e, S5f, S6c, S9e | "আসল ছবি · … · Wikimedia Commons (ফাইলনাম অনুযায়ী) · লাইসেন্স যাচাই বাকি" | NOT VERIFIED: add author + licence |
+| UNCTAD Digital Economy Report 2024 (pages v, 144) | S1f/S1g evidence boards | Institution, title, page and year on screen | Quoted public report |
+| World Bank B-READY 2025 Bangladesh profile (p. 1) | S7c evidence board | Institution, title, page and year on screen | Quoted public report (World Bank, usually CC BY 3.0 IGO) |

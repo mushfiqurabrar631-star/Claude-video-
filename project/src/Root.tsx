@@ -5,11 +5,12 @@ import {Bg, Finish, Glow, TimeCtx, prog, U} from './lib';
 import {F, C as COL} from './theme';
 import {SCENES1, SceneDef} from './scenes1';
 import {SCENES2} from './scenes2';
+import {SCENES3} from './scenes3';
 import {Plate} from './plate';
 import {PLATES} from './plates';
 const withPlates = (a: SceneDef[]) => a.map((s) => (PLATES.get(s.C) ? {...s, plate: PLATES.get(s.C)} : s));
 
-const SCENES: SceneDef[] = withPlates([...SCENES1, ...SCENES2]).sort((a, b) => a.at - b.at);
+const SCENES: SceneDef[] = withPlates([...SCENES1, ...SCENES2, ...SCENES3]).sort((a, b) => a.at - b.at);
 export const TOTAL = 752.0; // voice ends 746.79s; +5.2s end title: final question word by word, then a natural tail (blueprint #41)
 
 const fontCss = `

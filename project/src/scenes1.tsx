@@ -713,7 +713,7 @@ export const SCENES1: SceneDef[] = [
   {at: U(25) - 0.3, bg: 'v7', C: S1c},
   {at: U(28) - 0.3, bg: 'v21', C: S1d},
   {at: U(31) - 0.3, bg: 'v99', tone: 'slate', C: S1e},
-  {at: U(32) - 0.3, bg: 'v7', C: S1f},
+  {at: U(34) - 0.3, bg: 'v7', C: S1f}, // U32-U33 now on the white UNCTAD evidence board (scenes3)
   {at: U(35) - 0.3, bg: 'v21', tone: 'slate', C: S1g},
   {at: U(38) - 0.3, bg: 'v99', C: S1h},
   {at: U(40) - 0.5, bg: 'v7', C: S2a},
@@ -732,4 +732,4 @@ export const SCENES1: SceneDef[] = [
   {at: U(68) - 0.3, bg: 'v21', C: S3h},
 ];
 
-export const SC1 = {H2, H3, H4, S1e, H5, H7, H8, S1b, S1c, S2b, S2c, S2d, S2e, S2f, S3b, S3c, S3d, S3e};
+export const SC1 = {S3f, H2, H3, H4, S1e, H5, H7, H8, S1b, S1c, S2b, S2c, S2d, S2e, S2f, S3b, S3c, S3d, S3e};

@@ -6,3 +6,4 @@ project/.browser
 *.log
 .DS_Store
 project/deliver/
+project/public/real/

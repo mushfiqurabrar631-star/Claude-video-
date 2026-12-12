@@ -97,3 +97,17 @@ Still open against the blueprint:
 - Real footage for the 30 shots that ask for it, report screenshots and official logos: not reachable from this environment (stock sites, Wikimedia Commons and the e-CAB, UNCTAD, Bangladesh Bank and World Bank sites are blocked). Status stays TO SOURCE / DOWNLOAD.
 - The B-READY conflict from v2 is still open: the blueprint gives 51.89 (→52); a news report gives 54. Not checked against the World Bank PDF in this session.
 - The circular's exact $5,000 wording ("per shipment" in the narration, "per transaction" in the blueprint) and the under-$1,000 exception have not been checked against the official PDF.
+
+## v5 QC (12 Dec 2026): final revision with real assets and evidence boards
+
+Full spreadsheets (scene audit of all 41 blueprint beats, unresolved issues, asset usage with timestamps, source and licence register, asset inventory) are produced by `project/scripts/build_reports.py` into the delivery `OUTPUT/` folder; they are not committed because they list unverified third-party media.
+
+| Check | Result |
+|---|---|
+| Narration | Unchanged. Subtitles: 274 cues, text identical to the narration alignment character for character; no overlaps; no cue shorter than 0.8 s |
+| UNCTAD 17 → 27 trn, 43 countries | **VERIFIED** in the supplied DER 2024 (Foreword p. v; Ch. V p. 144; Fig. V.2 p. 146). Shown on a white board with the real page |
+| UNCTAD cross-border "2021 · ~2.5 trn" | **NEEDS REVIEW.** The supplied DER 2024 gives ~$3 trn for **2022**, "based on very limited data" (p. 144). The 2021/2.5 figure is not in its text. Narration not changed; review tag on screen |
+| World Bank B-READY international trade 52 | **VERIFIED** on profile PDF p. 1 (Topic Scores = 52; pillars 40.13 / 47.37 / 68.15, mean 51.88). The earlier "54 in a news report" conflict is resolved in favour of 52; flag removed |
+| e-CAB, Bangladesh Bank, UN paperless-trade figures | NEEDS REVIEW (no source document supplied; `financialstabilityreport2025.PDF` was 0 bytes) |
+| Third-party licences (5 Pexels-named clips, 6 Wikimedia-named photos) | NOT VERIFIED (pexels.com and commons.wikimedia.org are blocked here). Credits on screen say so |
+| Not used (not cleared) | Bangladesh Bank building photo, "Factory workers in Savar", jute macramé photo (likely news images); two RedX marketing images (trademark); 250 px thumbnails (too small) |
